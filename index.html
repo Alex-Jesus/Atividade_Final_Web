@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <title>Cadastro de Contatos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Tela Login -->
+    <main class="telaLogin" id="telaLogin" hidden>
+        <section class="apresentacao">
+            <header class="marca"><i></i>Contatos</header>
+            <div>
+                <h1>Seus contatos,<br>em um só lugar.</h1>
+                <p>Cadastre, encontre e mantenha atualizadas as informações de clientes, fornecedores e parceiros.</p>
+            </div>
+            <footer class="textoSecundario">Acesso restrito a usuários autenticados.</footer>
+        </section>
+        <section class="areaLogin">
+            <form id="formularioLogin" novalidate>
+                <h2>Entrar</h2>
+                <div>
+                    <label for="campoEmailLogin">E-mail</label>
+                    <input class="campo" id="campoEmailLogin" type="email" autocomplete="username" required aria-describedby="erroLogin">
+                </div>
+                <div>
+                    <label for="campoSenha">Senha</label>
+                    <input class="campo" id="campoSenha" type="password" autocomplete="current-password" required aria-describedby="erroLogin">
+                </div>
+                <p class="erro" id="erroLogin" role="alert"></p>
+                <button class="botao" type="submit" id="botaoEntrar">Entrar</button>
+                <button class="botao fantasma" type="button" id="botaoCriarConta">Criar conta</button>
+                <p class="dicaAcesso">Primeira vez aqui? Informe e-mail e uma senha de pelo menos 6 caracteres e clique em <b>Criar conta</b>.</p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Tela Principal -->
+    <div class="aplicacao" id="aplicacao" hidden>
+        <header class="barraLateral">
+            <div class="marca"><i></i>Contatos</div>
+            <nav class="menu" aria-label="Principal">
+                <a href="#registros" data-ir="registros">Consulta</a>
+                <a href="#cadastro" id="linkCadastro" data-ir="cadastro">Novo cadastro</a>
+                <a href="#historico" data-ir="historico">Histórico</a>
+            </nav>
+            <div class="usuarioLogado">
+                <span class="textoSecundario" id="emailUsuario"></span>
+                <button class="botao fantasma pequeno" id="botaoSair" type="button">Sair</button>
+            </div>
+        </header>
+
+        <main>
+            <!--  Tela Consulta -->
+            <section id="telaConsulta" hidden>
+                <header class="cabecalhoPagina">
+                    <div>
+                        <h1>Consulta</h1>
+                        <p class="textoSecundario">Veja, busque e gerencie os contatos cadastrados.</p>
+                    </div>
+                    <button class="botao" type="button" data-ir="cadastro">Novo cadastro</button>
+                </header>
+
+                <dl class="indicadores">
+                    <div><dt class="textoSecundario">contatos</dt>
+                        <dd id="totalContatos">0</dd>
+                    </div>
+                    <div><dt class="textoSecundario">ativos</dt>
+                        <dd id="totalAtivos">0</dd>
+                    </div>
+                    <div><dt class="textoSecundario">favoritos</dt>
+                        <dd id="totalFavoritos">0</dd>
+                    </div>
+                    <div><dt class="textoSecundario">nos resultados</dt>
+                        <dd id="totalResultados">0</dd>
+                    </div>
+                </dl>
+
+                <search class="barraBusca" role="search">
+                    <input class="campo" id="campoBusca" type="search" placeholder="Buscar por nome, e-mail ou observação" aria-label="Buscar contatos">
+                    <select class="campo" id="filtroCategoria" aria-label="Categoria">
+          <option value="">Todas as categorias</option>
+        </select>
+                    <select class="campo" id="filtroStatus" aria-label="Status">
+          <option value="">Qualquer status</option>
+          <option>Ativo</option>
+          <option>Inativo</option>
+        </select>
+                    <select class="campo" id="filtroFavoritos" aria-label="Favoritos">
+          <option value="">Todos</option>
+          <option value="sim">Só favoritos</option>
+        </select>
+                </search>
+
+                <ul class="listaContatos" id="listaContatos"></ul>
+            </section>
+
+            <!-- Tela de Cadastro de informações -->
+            <section id="telaCadastro" hidden>
+                <header class="cabecalhoPagina">
+                    <div>
+                        <h1 id="tituloCadastro">Novo cadastro</h1>
+                        <p class="textoSecundario" id="subtituloCadastro">Preencha o formulário para registrar um contato.</p>
+                    </div>
+                </header>
+
+                <section class="cartao" aria-labelledby="tituloCadastro">
+                    <form id="formularioCadastro" novalidate>
+                        <div>
+                            <label for="campoNome">Nome</label>
+                            <input class="campo" id="campoNome" autocomplete="name" required aria-describedby="erroNome">
+                            <p class="erro" id="erroNome" role="alert"></p>
+                        </div>
+                        <div>
+                            <label for="campoEmail">E-mail</label>
+                            <input class="campo" id="campoEmail" type="email" autocomplete="email" required aria-describedby="erroEmail">
+                            <p class="erro" id="erroEmail" role="alert"></p>
+                        </div>
+                        <div class="duasColunas">
+                            <div>
+                                <label for="campoCategoria">Categoria</label>
+                                <select class="campo" id="campoCategoria"></select>
+                            </div>
+                            <div>
+                                <label for="campoStatus">Status</label>
+                                <select class="campo" id="campoStatus">
+                <option>Ativo</option>
+                <option>Inativo</option>
+              </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="campoObservacoes">Observações</label>
+                            <textarea class="campo" id="campoObservacoes" maxlength="500"></textarea>
+                        </div>
+                        <div class="acoes">
+                            <button class="botao" type="submit" id="botaoSalvar">Salvar contato</button>
+                            <button class="botao fantasma" type="button" data-ir="registros">Cancelar</button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+
+            <!-- Tela Historico -->
+            <section id="telaHistorico" hidden>
+                <header class="cabecalhoPagina">
+                    <div>
+                        <h1>Histórico</h1>
+                        <p class="textoSecundario">As últimas 30 ações feitas nos seus contatos.</p>
+                    </div>
+                </header>
+                <ul class="listaContatos" id="listaHistorico"></ul>
+            </section>
+        </main>
+    </div>
+
+    <output class="aviso" id="aviso" role="status" hidden></output>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
